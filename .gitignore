@@ -1,0 +1,17 @@
+# Large / generated files
+.hf_cache/
+videos/
+audio/
+outputs/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.egg-info/
+.venv/
+venv/
+
+# OS
+.DS_Store
+Thumbs.db

@@ -1,0 +1,19 @@
+services:
+  bangla-asr:
+    build: .
+    image: bangla-asr:latest
+    container_name: bangla-asr
+    runtime: nvidia
+    environment:
+      - NVIDIA_VISIBLE_DEVICES=all
+      - NVIDIA_DISABLE_REQUIRE=true
+      - NVIDIA_DRIVER_CAPABILITIES=compute,utility
+      - HF_HOME=/workspace/.hf_cache
+    volumes:
+      - ./outputs:/workspace/outputs
+      - ./audio:/workspace/audio
+      - ./.hf_cache:/workspace/.hf_cache
+      # Mount your videos here (put video files in a ./videos folder on host)
+      - ./videos:/workspace/videos
+    # Keep container alive so you can `docker exec` into it and run scripts
+    command: tail -f /dev/null

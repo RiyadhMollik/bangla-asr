@@ -1,0 +1,23 @@
+# Build deps (must be first so youtokentome can compile)
+cython==3.0.11
+numpy==1.26.4
+
+# Whisper (faster-whisper, CTranslate2 backend)
+faster-whisper==1.0.3
+ctranslate2==4.4.0
+
+# NVIDIA NeMo for Canary-1B
+nemo-toolkit[asr]==1.23.0
+
+# Meta SeamlessM4T v2
+# torch & torchaudio installed separately in Dockerfile from cu128 index (for RTX 5090 / sm_120)
+transformers==4.44.2
+sentencepiece==0.2.0
+
+# Audio / utils
+ffmpeg-python==0.2.0
+soundfile==0.12.1
+librosa==0.10.2.post1
+
+# Benchmark utils
+pandas==2.2.2
